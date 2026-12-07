@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { art, SectionHead } from '../components/ui.jsx';
+import { hero, SectionHead } from '../components/ui.jsx';
 
 const races = [
   { id: 'human', name: 'Human', line: 'Adaptable and quick to learn. Grows a little faster than everyone else.', tint: '#e25d5d' },
@@ -10,7 +10,6 @@ const races = [
   { id: 'fae', name: 'Fae', line: 'Tiny, glimmering and brimming with magic from the first turn.', tint: '#e48ad8' },
   { id: 'giant', name: 'Giant', line: 'Mountain-born. Takes a hit like a castle wall.', tint: '#8fa3c0' },
   { id: 'vampire', name: 'Vampire', line: 'Elegant, nocturnal, and healed by every blow they land.', tint: '#b33a4a' },
-  { id: 'orc', name: 'Orc', line: 'Fury rises as the fight turns. Most dangerous when cornered.', tint: '#5fae7d' },
   { id: 'merfolk', name: 'Merfolk', line: 'Tide-blessed casters whose water magic hits hardest.', tint: '#4a9ee8' },
 ];
 
@@ -33,7 +32,7 @@ export default function Races() {
     <section className="races" id="races" ref={ref}>
       <div className="races-sticky">
         <div className="container">
-          <SectionHead eyebrow="Nine races" title={<>Who will <span className="gold">you</span> become?</>}>
+          <SectionHead eyebrow="Eight races" title={<>Who will <span className="gold">you</span> become?</>}>
             Every race has its own starter skills and a gift that changes how you fight. Then make them yours with
             hairstyles, outfits, crowns, capes and colours.
           </SectionHead>
@@ -42,7 +41,7 @@ export default function Races() {
           {races.map((r) => (
             <article key={r.id} className="race-card" style={{ '--tint': r.tint }}>
               <div className="race-art">
-                <img src={art(`hero-${r.id}`)} alt={`${r.name} adventurer`} loading="lazy" />
+                <img src={hero(`hero-${r.id}`)} alt={`${r.name} adventurer`} loading="lazy" />
               </div>
               <h3>{r.name}</h3>
               <p>{r.line}</p>

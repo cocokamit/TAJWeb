@@ -6,14 +6,18 @@ import Hero from './sections/Hero.jsx';
 import HowItWorks from './sections/HowItWorks.jsx';
 import Races from './sections/Races.jsx';
 import Titles from './sections/Titles.jsx';
+import Books from './sections/Books.jsx';
 import Weapons from './sections/Weapons.jsx';
 import Taverns from './sections/Taverns.jsx';
+import Grimoirists from './sections/Grimoirists.jsx';
 import { Faq, Footer, Join, Marquee, Safety, Stats } from './sections/Rest.jsx';
+import { SHOW_SECRET_FEATURES } from './config.js';
 
 const links = [
   ['How it works', '#how'],
   ['Races', '#races'],
   ['Titles', '#titles'],
+  ...(SHOW_SECRET_FEATURES ? [['Books', '#books']] : []),
   ['For cafés', '#taverns'],
   ['FAQ', '#faq'],
 ];
@@ -67,7 +71,7 @@ function Nav() {
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
           <img src={art('venue-tavern')} alt="" width={34} height={34} />
           <span>
-            The Adventurer's <em>Journey</em>
+            Tavern<em>folk</em>
           </span>
         </a>
         <nav className="nav-links">
@@ -101,9 +105,11 @@ export default function App() {
         <HowItWorks />
         <Races />
         <Titles />
+        {SHOW_SECRET_FEATURES && <Books />}
         <Weapons />
         <Stats />
         <Taverns />
+        {SHOW_SECRET_FEATURES && <Grimoirists />}
         <Safety />
         <Faq />
         <Join />

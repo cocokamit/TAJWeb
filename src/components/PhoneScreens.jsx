@@ -1,4 +1,4 @@
-import { art, Icon } from './ui.jsx';
+import { art, hero, Icon } from './ui.jsx';
 
 // Simplified recreations of the app's screens, used inside the phone mockup.
 
@@ -25,7 +25,7 @@ export function MapScreen() {
         </div>
       ))}
       <div className="map-me" style={{ left: '44%', top: '46%' }}>
-        <img src={art('portrait-elf')} alt="" />
+        <img src={hero('portrait-elf')} alt="" />
       </div>
       <div className="scr-sheet">
         <b>The Drowsy Dragon</b>
@@ -41,7 +41,7 @@ export function CharacterScreen() {
     <div className="scr scr-char">
       <div className="scr-title">Your adventurer</div>
       <div className="char-stage">
-        <img src={art('hero-fae')} alt="" />
+        <img src={hero('hero-fae')} alt="" />
       </div>
       <div className="char-name">Lumi</div>
       <div className="title-chip">
@@ -64,8 +64,8 @@ export function DuelScreen() {
         <i style={{ '--hp': '38%' }} />
       </div>
       <div className="duel-field">
-        <img className="duel-foe" src={art('hero-orc')} alt="" />
-        <img className="duel-me" src={art('hero-human')} alt="" />
+        <img className="duel-foe" src={hero('hero-giant')} alt="" />
+        <img className="duel-me" src={hero('hero-human')} alt="" />
         <div className="duel-fx"><Icon name="fire" size={46} /></div>
       </div>
       <div className="duel-bar me">
@@ -77,6 +77,41 @@ export function DuelScreen() {
         <div><Icon name="shield" size={18} /> Guard</div>
         <div><Icon name="heal" size={18} /> Mend</div>
         <div><Icon name="potion" size={18} /> Item</div>
+      </div>
+    </div>
+  );
+}
+
+const miniShelf = [
+  ['#6B2230', 30, 92], ['#8a4126', 26, 100], ['#24503A', 22, 84, true], ['#4B2A55', 20, 96],
+  ['#335c86', 28, 88], ['#8f7a3f', 18, 80],
+];
+
+export function BookScreen() {
+  return (
+    <div className="scr scr-book">
+      <div className="scr-title">Your Spellbook</div>
+      <div className="mini-tabs">
+        <span className="on">Library</span>
+        <span>My shelf</span>
+      </div>
+      <div className="mini-case">
+        <span className="mini-plaque">Filipino classics</span>
+        <div className="mini-row">
+          {miniShelf.map(([c, w, h, lifted], i) => (
+            <i key={i} className={lifted ? 'lifted' : ''} style={{ '--leather': c, width: w, height: h }} />
+          ))}
+        </div>
+      </div>
+      <div className="quiz">
+        <small>Trial of Understanding · 3 of 5</small>
+        <p>Which bird's song can heal the ailing king?</p>
+        <div className="opt">The Sarimanok</div>
+        <div className="opt ok">The Ibong Adarna ✓</div>
+        <div className="opt">The Haribon</div>
+      </div>
+      <div className="unlock">
+        <Icon name="sparkle" size={20} /> Spell learned: <b>Adarna's Song</b>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Icon, item, SectionHead, Stagger } from '../components/ui.jsx';
+import { Icon, item, Reveal, SectionHead, Stagger } from '../components/ui.jsx';
+import { SHOW_SECRET_FEATURES } from '../config.js';
 
 const rarity = {
   Common: '#b8b8b8',
@@ -11,10 +12,10 @@ const rarity = {
 };
 
 const titles = [
-  { name: 'The Trash', r: 'Common', icon: 'bag' },
-  { name: 'The Hermit', r: 'Uncommon', icon: 'lantern' },
-  { name: 'The Flower', r: 'Rare', icon: 'sprout' },
-  { name: 'The Risker', r: 'Epic', icon: 'target' },
+  { name: 'The Trash', r: 'Common', icon: 'bag', power: 'Scavenger: better loot from every defeated foe.' },
+  { name: 'The Hermit', r: 'Uncommon', icon: 'lantern', power: 'Lone wolf: stronger when fighting solo.' },
+  { name: 'The Flower', r: 'Rare', icon: 'sprout', power: 'Bloom: heals allies a little every turn.' },
+  { name: 'The Risker', r: 'Epic', icon: 'target', power: 'All in: more critical hits, less defence.' },
 ];
 
 function TitleCard({ t }) {
@@ -25,7 +26,7 @@ function TitleCard({ t }) {
       className={`title-card ${flipped ? 'flipped' : ''}`}
       style={{ '--rar': rarity[t.r] }}
       onClick={() => setFlipped((f) => !f)}
-      aria-label={`${t.name}, tap to flip`}
+      aria-label={`${t.name}, tap to reveal its strength`}
     >
       <div className="title-inner">
         <div className="title-face front">
@@ -36,7 +37,7 @@ function TitleCard({ t }) {
         </div>
         <div className="title-face back">
           <Icon name="sparkle" size={36} />
-          <p>Its hidden strength is revealed at launch.</p>
+          <p>{SHOW_SECRET_FEATURES ? t.power : 'Its hidden strength is revealed at launch.'}</p>
         </div>
       </div>
     </motion.button>
@@ -61,6 +62,23 @@ export default function Titles() {
             <TitleCard key={t.name} t={t} />
           ))}
         </Stagger>
+
+        {SHOW_SECRET_FEATURES && (
+          <Reveal className="evolve">
+            <span className="eyebrow">Titles evolve as you play</span>
+            <div className="evolve-row">
+              {['The Leaf', 'The Grove', 'The Ancient Forest'].map((n, i) => (
+                <div key={n} className="evolve-step" style={{ '--i': i }}>
+                  <div className="evolve-orb">
+                    <Icon name={['sprout', 'nature', 'crown'][i]} size={40 + i * 10} />
+                  </div>
+                  <b>{n}</b>
+                  <small>Stage {i + 1}</small>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

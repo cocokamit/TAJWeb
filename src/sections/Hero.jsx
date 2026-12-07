@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { art } from '../components/ui.jsx';
+import { hero } from '../components/ui.jsx';
 
 const Hero3D = lazy(() => import('../components/Hero3D.jsx'));
 
@@ -52,7 +52,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.7 }}
           >
-            <b>The Adventurer's Journey</b> is a fantasy RPG on the real map. Local cafés become
+            <b>Tavernfolk</b> is a fantasy RPG on the real map. Local cafés become
             taverns, every player is born with a one-of-a-kind title, and your next quest is a
             short walk away.
           </motion.p>
@@ -75,9 +75,9 @@ export default function Hero() {
           transition={{ duration: 1.1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="hero-halo" />
-          <img className="hero-main float-slow" src={art('hero-champion')} alt="A crowned adventurer with a spear" />
-          <img className="hero-side left float-mid" src={art('hero-fae')} alt="" />
-          <img className="hero-side right float-fast" src={art('hero-orc')} alt="" />
+          <img className="hero-main float-slow" src={hero('hero-champion')} alt="A crowned adventurer with a spear" />
+          <img className="hero-side left float-mid" src={hero('hero-fae')} alt="" />
+          <img className="hero-side right float-fast" src={hero('hero-merfolk')} alt="" />
         </motion.div>
       </div>
 

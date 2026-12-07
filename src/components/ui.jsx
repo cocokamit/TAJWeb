@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 
 export const art = (name) => `/art/${name}.svg`;
 
+// Characters are embroidered patches exported from the app's own drawings.
+export const hero = (name) => `/art/${name}.webp`;
+
 export function Icon({ name, size = 28, className = '', alt = '' }) {
   return <img src={art(`icon-${name}`)} width={size} height={size} alt={alt} className={className} loading="lazy" />;
 }

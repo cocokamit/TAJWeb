@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { art, Icon, Reveal, SectionHead } from '../components/ui.jsx';
+import { hero, Icon, Reveal, SectionHead } from '../components/ui.jsx';
 
 const arsenal = ['sword', 'machete', 'spear', 'bow', 'daggers', 'staff', 'book', 'shield', 'bell'];
 const names = ['Sword', 'Machete', 'Spear', 'Bow', 'Daggers', 'Staff', 'Tome', 'Shield', 'Bell'];
@@ -25,7 +25,7 @@ export default function Weapons() {
               </div>
             ))}
           </motion.div>
-          <motion.img className="weapon-hero" src={art('hero-elf')} alt="An elf adventurer with a starwood bow" style={{ y: heroY }} />
+          <motion.img className="weapon-hero" src={hero('hero-elf')} alt="An elf adventurer with a starwood bow" style={{ y: heroY }} />
           <div className="anvil-glow" />
         </div>
 
@@ -46,7 +46,7 @@ export default function Weapons() {
               <Icon name="gem" size={36} />
               <div>
                 <b>Rarities from Common to Mythic</b>
-                <small>Rarer weapons are harder to forge and worth the hunt.</small>
+                <small>Elemental weapons change how your basic attack lands.</small>
               </div>
             </div>
             <div className="forge-item">

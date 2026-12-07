@@ -1,0 +1,11 @@
+// Private preview of the marketing site on Cloudflare (static files only).
+// Publish after `npm run build`:  npx --yes wrangler@4 deploy
+// Random name + noindex + robots.txt keep it out of search. Remove those
+// (public/robots.txt and the robots meta in index.html) only at public launch.
+{
+  "name": "taj-site-29uj284ztl",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "dist"
+  }
+}

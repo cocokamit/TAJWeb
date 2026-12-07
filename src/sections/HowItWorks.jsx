@@ -1,13 +1,14 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { SectionHead, Icon } from '../components/ui.jsx';
-import { CharacterScreen, DuelScreen, MapScreen } from '../components/PhoneScreens.jsx';
+import { BookScreen, CharacterScreen, DuelScreen, MapScreen } from '../components/PhoneScreens.jsx';
+import { SHOW_SECRET_FEATURES } from '../config.js';
 
-const steps = [
+const allSteps = [
   {
     icon: 'adventurer',
     title: 'Create your adventurer',
-    text: 'Pick from nine races, style your look, and discover the innate title you were born with. Nobody else plays quite like you.',
+    text: 'Pick from eight races, style your look, and discover the innate title you were born with. Nobody else plays quite like you.',
     screen: <CharacterScreen />,
   },
   {
@@ -22,7 +23,15 @@ const steps = [
     text: 'Turn-based duels happen only where adventurers actually gather. Win, climb the monthly Tavern Champions board and level up from Novice to Mythic.',
     screen: <DuelScreen />,
   },
+  {
+    icon: 'book',
+    title: 'Read real books, learn real spells',
+    text: 'Pull a classic off your Spellbook shelf, read it, then pass its Trial of Understanding. Every book teaches its own spell.',
+    screen: <BookScreen />,
+    secret: true,
+  },
 ];
+const steps = allSteps.filter((s) => SHOW_SECRET_FEATURES || !s.secret);
 
 // Tall section: the phone sticks in place while the steps scroll past and
 // swap its screen.
