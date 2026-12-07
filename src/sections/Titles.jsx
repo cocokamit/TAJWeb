@@ -12,10 +12,10 @@ const rarity = {
 };
 
 const titles = [
-  { name: 'The Trash', r: 'Common', icon: 'bag', power: 'Scavenger: better loot from every defeated foe.' },
-  { name: 'The Hermit', r: 'Uncommon', icon: 'lantern', power: 'Lone wolf: stronger when fighting solo.' },
-  { name: 'The Flower', r: 'Rare', icon: 'sprout', power: 'Bloom: heals allies a little every turn.' },
-  { name: 'The Risker', r: 'Epic', icon: 'target', power: 'All in: more critical hits, less defence.' },
+  { name: 'The Trash', r: 'Common', icon: 'bag', power: SHOW_SECRET_FEATURES ? 'Scavenger: better loot from every defeated foe.' : '' },
+  { name: 'The Hermit', r: 'Uncommon', icon: 'lantern', power: SHOW_SECRET_FEATURES ? 'Lone wolf: stronger when fighting solo.' : '' },
+  { name: 'The Flower', r: 'Rare', icon: 'sprout', power: SHOW_SECRET_FEATURES ? 'Bloom: heals allies a little every turn.' : '' },
+  { name: 'The Risker', r: 'Epic', icon: 'target', power: SHOW_SECRET_FEATURES ? 'All in: more critical hits, less defence.' : '' },
 ];
 
 function TitleCard({ t }) {

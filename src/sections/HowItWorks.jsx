@@ -23,15 +23,19 @@ const allSteps = [
     text: 'Turn-based duels happen only where adventurers actually gather. Win, climb the monthly Tavern Champions board and level up from Novice to Mythic.',
     screen: <DuelScreen />,
   },
+  // Only built into the site while SHOW_SECRET_FEATURES is on.
+  ...(SHOW_SECRET_FEATURES
+    ? [
   {
     icon: 'book',
     title: 'Read real books, learn real spells',
     text: 'Pull a classic off your Spellbook shelf, read it, then pass its Trial of Understanding. Every book teaches its own spell.',
     screen: <BookScreen />,
-    secret: true,
   },
+      ]
+    : []),
 ];
-const steps = allSteps.filter((s) => SHOW_SECRET_FEATURES || !s.secret);
+const steps = allSteps;
 
 // Tall section: the phone sticks in place while the steps scroll past and
 // swap its screen.

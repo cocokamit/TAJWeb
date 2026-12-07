@@ -28,7 +28,8 @@ it only with people you trust.
 - `src/config.js` → `SHOW_SECRET_FEATURES`: shows the book-to-skill system, title
   strengths/evolution, menu-item effects, counter confirmation and the Grimoirists
   section, which are still confidential
-  (`docs/public-description.md`). Set it to `false` until launch.
+  (`docs/public-description.md`). It is `false` now. Keep secret items in
+  `SHOW_SECRET_FEATURES ? [...] : []` (not `.filter`) so the build leaves their text out.
 - Remove `public/robots.txt` and the `noindex` tag in `index.html` so search engines can find it.
 - `SIGNUP_ENDPOINT` in the same file: the join form does not send anything until this is set.
 

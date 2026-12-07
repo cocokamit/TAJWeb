@@ -7,15 +7,19 @@ const perks = [
   { icon: 'hourglass', title: 'Your own quest board', text: 'Write quests that pull adventurers in exactly when your tables are empty.' },
   { icon: 'crown', title: 'Your crest, your colours', text: 'Pick a crest and banner colour so adventurers know your tavern on the map and at the door.' },
   { icon: 'bell', title: 'Notices and events', text: 'Pin a message for everyone who checks in, and announce nights like Tavern Night ahead of time.' },
-  { icon: 'cup', title: 'Your menu, enchanted', text: 'Pick a few real menu items and give them in-game effects. A latte that restores health? On the house magic.', secret: true },
-  { icon: 'key', title: 'Confirmed at the counter', text: 'Staff confirm a customer\'s reward with a daily 4-digit code. Customers pay you the usual way.', secret: true },
+  // Only built into the site while SHOW_SECRET_FEATURES is on.
+  ...(SHOW_SECRET_FEATURES
+    ? [
+      { icon: 'cup', title: 'Your menu, enchanted', text: 'Pick a few real menu items and give them in-game effects. A latte that restores health? On the house magic.' },
+      { icon: 'key', title: 'Confirmed at the counter', text: 'Staff confirm a customer\'s reward with a daily 4-digit code. Customers pay you the usual way.' },
+      ]
+    : []),
   { icon: 'chart', title: 'See what works', text: 'Your Innkeeper dashboard shows weekly visits, your busiest times and your regulars.' },
   { icon: 'medalGold', title: 'Founding Tavern badge', text: 'Early partners keep a permanent badge on the map. Only pilot cafés can ever earn it.' },
   { icon: 'tavern', title: 'Ready in 15 minutes', text: 'A QR stand at the counter and a short setup we do together. Free during the pilot.' },
 ];
 
 export default function Taverns() {
-  const shown = perks.filter((p) => SHOW_SECRET_FEATURES || !p.secret);
   return (
     <section className="section taverns" id="taverns">
       <div className="container">
@@ -55,7 +59,7 @@ export default function Taverns() {
         </div>
 
         <Stagger className="perk-grid">
-          {shown.map((p) => (
+          {perks.map((p) => (
             <motion.div key={p.title} variants={item} className="perk">
               <Icon name={p.icon} size={40} />
               <h3>{p.title}</h3>
