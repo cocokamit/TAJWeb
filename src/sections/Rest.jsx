@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { art, CountUp, hero, Icon, item, Reveal, SectionHead, Stagger } from '../components/ui.jsx';
-import { SHOW_SECRET_FEATURES, SIGNUP_ENDPOINT } from '../config.js';
+import { SHOW_GRIMOIRISTS, SHOW_SECRET_FEATURES, SIGNUP_ENDPOINT } from '../config.js';
 
 export function Marquee() {
   const words = [
@@ -87,8 +87,10 @@ const faqs = [
   ...(SHOW_SECRET_FEATURES
     ? [
         ['Which books can I read?', 'The library starts with 24 classics, from Alice in Wonderland to Noli Me Tangere and Ibong Adarna, and grows as authors and book clubs add theirs. Any edition works, even a borrowed or library copy.'],
-        ['I wrote a book. Can it be in the game?', 'Yes. Apply as a Grimoirist (18+): add your book and write its trial questions. Our team reviews every book before it goes on the shelves.'],
       ]
+    : []),
+  ...(SHOW_GRIMOIRISTS
+    ? [['I wrote a book. Can it be in the game?', 'Yes. Apply as a Grimoirist (18+): add your book and write its trial questions. Our team reviews every book before it goes on the shelves.']]
     : []),
 ];
 
@@ -129,7 +131,7 @@ export function Faq() {
 const roles = [
   ['player', 'I want to play'],
   ['owner', 'I own a café'],
-  ...(SHOW_SECRET_FEATURES ? [['author', 'I write books']] : []),
+  ...(SHOW_GRIMOIRISTS ? [['author', 'I write books']] : []),
 ];
 
 export function Join() {
@@ -177,7 +179,7 @@ export function Join() {
           </h2>
           <p>
             Get an invite to the first playtests, bring the first tavern to your town
-            {SHOW_SECRET_FEATURES ? ', or put your book on the shelves' : ''}.
+            {SHOW_GRIMOIRISTS ? ', or put your book on the shelves' : ''}.
           </p>
           <AnimatePresence mode="wait">
             {done ? (

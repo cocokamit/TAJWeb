@@ -30,6 +30,8 @@ it only with people you trust.
   section, which are still confidential
   (`docs/public-description.md`). It is `false` now. Keep secret items in
   `SHOW_SECRET_FEATURES ? [...] : []` (not `.filter`) so the build leaves their text out.
+- `src/config.js` → `SHOW_GRIMOIRISTS`: the "Become a Grimoirist" section for authors
+  (on now). It never mentions spells unless `SHOW_SECRET_FEATURES` is on too.
 - Remove `public/robots.txt` and the `noindex` tag in `index.html` so search engines can find it.
 - `SIGNUP_ENDPOINT` in the same file: the join form does not send anything until this is set.
 

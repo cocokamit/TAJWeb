@@ -11,7 +11,7 @@ import Weapons from './sections/Weapons.jsx';
 import Taverns from './sections/Taverns.jsx';
 import Grimoirists from './sections/Grimoirists.jsx';
 import { Faq, Footer, Join, Marquee, Safety, Stats } from './sections/Rest.jsx';
-import { SHOW_SECRET_FEATURES } from './config.js';
+import { SHOW_GRIMOIRISTS, SHOW_SECRET_FEATURES } from './config.js';
 
 const links = [
   ['How it works', '#how'],
@@ -19,6 +19,7 @@ const links = [
   ['Titles', '#titles'],
   ...(SHOW_SECRET_FEATURES ? [['Books', '#books']] : []),
   ['For cafés', '#taverns'],
+  ...(SHOW_GRIMOIRISTS ? [['Authors', '#grimoirists']] : []),
   ['FAQ', '#faq'],
 ];
 
@@ -109,7 +110,7 @@ export default function App() {
         <Weapons />
         <Stats />
         <Taverns />
-        {SHOW_SECRET_FEATURES && <Grimoirists />}
+        {SHOW_GRIMOIRISTS && <Grimoirists />}
         <Safety />
         <Faq />
         <Join />

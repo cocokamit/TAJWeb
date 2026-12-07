@@ -1,9 +1,16 @@
 import { motion } from 'framer-motion';
 import { Icon, item, Reveal, SectionHead, Stagger } from '../components/ui.jsx';
+import { SHOW_SECRET_FEATURES } from '../config.js';
 
 const perks = [
   ['book', 'Add your book', 'Indie authors, local writers and book clubs welcome. Your name stands on the spine.'],
-  ['scroll', 'Write its trial', 'You know your book best: write the questions readers must answer to learn its spell.'],
+  [
+    'scroll',
+    'Write its trial',
+    SHOW_SECRET_FEATURES
+      ? 'You know your book best: write the questions readers must answer to learn its spell.'
+      : 'You know your book best: write the questions readers answer to show they really read it.',
+  ],
   ['chart', 'See how readers do', 'How many started, how many passed, and what they thought of it.'],
   ['check', 'Reviewed with care', 'Our team checks every book and its questions before it goes on the shelves.'],
 ];
@@ -25,7 +32,9 @@ export default function Grimoirists() {
         </Reveal>
         <div>
           <SectionHead eyebrow="For authors & book clubs" title={<>Become a <span className="gold">Grimoirist</span></>}>
-            Put your own book in the Tavernfolk library and write the trial that guards its spell.
+            {SHOW_SECRET_FEATURES
+              ? 'Put your own book in the Tavernfolk library and write the trial that guards its spell.'
+              : 'Put your own book in the Tavernfolk library and write the trial readers take when they finish it.'}
           </SectionHead>
           <Stagger className="grim-perks">
             {perks.map(([i, t, d]) => (
